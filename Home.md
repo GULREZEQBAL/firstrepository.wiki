@@ -3,6 +3,30 @@
 
 ***
 
-Passing Props to a Component-
+1. Using Props
+Props are the most straightforward way to pass data from a parent to a child component.
 
-React components use props to communicate with each other. Every parent component can pass some information to its child components by giving them props. Props might remind you of HTML attributes, but you can pass any JavaScript value through them, including objects, arrays, and functions.
+Example:
+
+
+// ParentComponent.js
+import React from 'react';
+import ChildComponent from './ChildComponent';
+
+const ParentComponent = () => {
+  const data = "Hello from Parent!";
+  return <ChildComponent message={data} />;
+};
+
+export default ParentComponent;
+
+// ChildComponent.js
+import React from 'react';
+
+const ChildComponent = ({ message }) => {
+  return <div>{message}</div>;
+};
+
+export default ChildComponent;
+
+
